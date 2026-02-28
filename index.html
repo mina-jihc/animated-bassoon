@@ -1,0 +1,107 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Person Information</title>
+    <style>
+      .box {
+        display: grid;
+        grid-template-columns: repeat(4, 1fr);
+        gap: 20px;
+        padding: 20px 50px;
+      }
+      .card {
+        display: flex;
+        flex-direction: column;
+        border: 1px solid black;
+        padding: 10px;
+        background-color: aliceblue;
+      }
+      .izdeu {
+        display: flex;
+        gap: 10px;
+        padding: 20px;
+        padding-left: 50px;
+      }
+      input {
+        background-color: aliceblue;
+        padding: 10px;
+        border: 2px solid black;
+        border-radius: 20px;
+      }
+      button {
+        background-color: aliceblue;
+        border: 2px solid black;
+        cursor: pointer;
+        padding: 10px;
+        border-radius: 18px;
+      }
+      select {
+         background-color: aliceblue;
+        border: 2px solid black;
+        cursor: pointer;
+        padding: 10px;
+        border-radius: 18px;
+      }
+    </style>
+  </head>
+  <body>
+    <div class="container">
+      <div class="izdeu">
+        <input type="text" placeholder="Search for a ..." />
+        <select id="selectRole">
+          <option>All</option>
+          <option>All</option>
+          <option>All</option>
+          <option>All</option>
+        </select>
+        <button>Search</button>
+      </div>
+      <div class="box">
+        <!-- <div class="card">
+          <img src="" alt="" />
+          <h2></h2>
+          <p></p>
+          <p></p>
+        </div> -->
+      </div>
+    </div>
+
+    <script>
+      const url =
+        "https://api.harvardartmuseums.org/exhibition?apikey=a6d09c17-3d35-48a6-84c0-e8e7f022efac";
+      const btn = document.querySelector("button");
+      const inp = document.querySelector("input");
+      const box = document.querySelector(".box");
+
+      btn.addEventListener("click", async function () {
+        const promise = await fetch(url);
+        const data = await promise.json();
+        box.innerHTML = "";
+
+        for (let i = 0; i < data.records.length; i++) {
+          const search = inp.value.toLowerCase();
+          const name = data.records[i].title.toLowerCase();
+
+          if (name.includes(search)) {
+            const imgPath = data.records[i].primaryimageurl
+              ? data.records[i].primaryimageurl
+              : "https://via.placeholder.com/300x200?text=No+Image+Available";
+            const card = document.createElement("div");
+            card.className = "card";
+            card.innerHTML = `<div class="card">
+          <img src="${data.records[i].images[0].baseimageurl}" alt="" />
+          <h2>${data.records[i].title}</h2>
+          <p><b>Order:</b>${data.records[i].temporalorder}</p>
+          <p><b>Date:</b>${data.records[i].createdate}</p>
+          <p><b>Begin:</b>${data.records[i].begindate}</p>
+          <p><b>End:</b>${data.records[i].enddate}</p>
+        </div>`;
+            box.appendChild(card);
+          }
+        }
+      });
+    </script>
+  </body>
+</html>
